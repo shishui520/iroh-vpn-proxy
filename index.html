@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iroh 远程代理浏览器</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <h1>🌐 iroh 远程访问代理</h1>
+        <p>通过 iroh P2P 隧道在浏览器中访问远程 web 服务，无需安装客户端</p>
+    </header>
+
+    <main>
+        <!-- Ticket Setup -->
+        <section id="setup">
+            <h2>1. 配置隧道</h2>
+            <div class="field">
+                <label for="ticket">dumbpipe Ticket:</label>
+                <textarea id="ticket" rows="2" placeholder="粘贴 dumbpipe 的 endpoint ticket..."></textarea>
+            </div>
+            <button id="btn-connect">🔗 连接</button>
+            <span id="status" class="status">未连接</span>
+            <details>
+                <summary>💡 如何获取 Ticket？</summary>
+                <pre># 在服务端运行：
+dumbpipe.exe listen-tcp --host localhost:8888
+# 输出的 ticket 粘贴到上方</pre>
+            </details>
+        </section>
+
+        <!-- Proxy Browser -->
+        <section id="browser" style="display:none">
+            <h2>2. 浏览远程站点</h2>
+            <div class="url-bar">
+                <input id="url-input" type="text" placeholder="/ 或 /static/style.css" value="/">
+                <button id="btn-go">→ 访问</button>
+                <button id="btn-disconnect" class="secondary">断开</button>
+            </div>
+            <div id="loading" style="display:none">⏳ 加载中...</div>
+            <div id="result"></div>
+        </section>
+
+        <!-- Log -->
+        <section id="log-section">
+            <h3>📋 日志</h3>
+            <div id="log"></div>
+        </section>
+    </main>
+
+    <script src="./main.js" type="module"></script>
+</body>
+</html>

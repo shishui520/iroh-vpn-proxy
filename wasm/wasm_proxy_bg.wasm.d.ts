@@ -1,0 +1,38 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_proxyclient_free: (a: number, b: number) => void;
+export const proxyclient_endpoint_id: (a: number, b: number) => void;
+export const proxyclient_new: () => number;
+export const proxyclient_proxy_request: (a: number, b: number, c: number, d: number, e: number) => number;
+export const start: () => void;
+export const __wbg_intounderlyingbytesource_free: (a: number, b: number) => void;
+export const __wbg_intounderlyingsink_free: (a: number, b: number) => void;
+export const __wbg_intounderlyingsource_free: (a: number, b: number) => void;
+export const intounderlyingbytesource_autoAllocateChunkSize: (a: number) => number;
+export const intounderlyingbytesource_cancel: (a: number) => void;
+export const intounderlyingbytesource_pull: (a: number, b: number) => number;
+export const intounderlyingbytesource_start: (a: number, b: number) => void;
+export const intounderlyingbytesource_type: (a: number) => number;
+export const intounderlyingsink_abort: (a: number, b: number) => number;
+export const intounderlyingsink_close: (a: number) => number;
+export const intounderlyingsink_write: (a: number, b: number) => number;
+export const intounderlyingsource_cancel: (a: number) => void;
+export const intounderlyingsource_pull: (a: number, b: number) => number;
+export const ring_core_0_17_14__bn_mul_mont: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const __wasm_bindgen_func_elem_14727: (a: number, b: number, c: number, d: number) => void;
+export const __wasm_bindgen_func_elem_14729: (a: number, b: number, c: number, d: number) => void;
+export const __wasm_bindgen_func_elem_4803: (a: number, b: number, c: number) => void;
+export const __wasm_bindgen_func_elem_2407: (a: number, b: number, c: number) => void;
+export const __wasm_bindgen_func_elem_6452: (a: number, b: number, c: number) => void;
+export const __wasm_bindgen_func_elem_4603: (a: number, b: number) => void;
+export const __wasm_bindgen_func_elem_5700: (a: number, b: number) => void;
+export const __wasm_bindgen_func_elem_5752: (a: number, b: number) => void;
+export const __wasm_bindgen_func_elem_12505: (a: number, b: number) => void;
+export const __wbindgen_export: (a: number, b: number) => number;
+export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_export3: (a: number) => void;
+export const __wbindgen_export4: (a: number, b: number, c: number) => void;
+export const __wbindgen_export5: (a: number, b: number) => void;
+export const __wbindgen_add_to_stack_pointer: (a: number) => number;
+export const __wbindgen_start: () => void;
