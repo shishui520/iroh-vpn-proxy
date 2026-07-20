@@ -228,6 +228,12 @@ $btnConnect.onclick = async () => {
     return;
   }
 
+  // Save ticket for next visit
+  localStorage.setItem("iroh-proxy-ticket", ticket);
+  if (!window.location.hash) {
+    history.replaceState(null, "", "#" + ticket);
+  }
+
   $status.textContent = "连接中...";
   $status.className = "status connecting";
   $btnConnect.disabled = true;
@@ -275,24 +281,24 @@ $urlInput.onkeydown = (e) => {
   }
 };
 
-// Pre-fill ticket: URL hash first (most secure — never sent to server),
+// Pre-fill ticket: URL hash first (never sent to server),
 // then localStorage (for return visits)
 function getTicketFromHash() {
-  const hash = window.location.hash.substring(1); // remove '#'
+  var hash = window.location.hash.substring(1);
   if (!hash) return null;
-  if (hash.startsWith("ticket=")) {
-    return hash.substring(7); // remove 'ticket='
+  if (hash.indexOf("ticket=") === 0) {
+    return hash.substring(7);
   }
-  return hash; // bare ticket in hash
+  return hash;
 }
 
-const ticketFromHash = getTicketFromHash();
-const savedTicket = localStorage.getItem("iroh-proxy-ticket");
+var ticketFromHash = getTicketFromHash();
+var savedTicket = localStorage.getItem("iroh-proxy-ticket");
 
-// Fill the ticket input
 if (ticketFromHash) {
   $ticket.value = ticketFromHash;
-  log("🔗 从链接中获取 ticket", "success");
+  localStorage.setItem("iroh-proxy-ticket", ticketFromHash);
+  log("🔗 从链接中获取 ticket，自动连接中...", "success");
 } else if (savedTicket) {
   $ticket.value = savedTicket;
   log("💾 从本地存储加载 ticket", "");
@@ -300,22 +306,7 @@ if (ticketFromHash) {
   log("📄 页面已加载，请粘贴 dumbpipe ticket 并点击连接");
 }
 
-// Hook connect button: save ticket to localStorage, update URL hash
-const doConnect = $btnConnect.onclick;
-$btnConnect.onclick = async () => {
-  const t = $ticket.value.trim();
-  if (t) {
-    localStorage.setItem("iroh-proxy-ticket", t);
-    // Store ticket in URL hash for bookmarking/sharing
-    if (!window.location.hash.includes(t.substring(0, 20))) {
-      history.replaceState(null, "", "#" + t);
-    }
-  }
-  return doConnect.call($btnConnect);
-};
-
-// Auto-connect when ticket is in URL hash (always, not just first visit)
+// Auto-connect when ticket came from URL hash
 if (ticketFromHash) {
-  log("🔄 自动连接中...", "");
-  setTimeout(() => $btnConnect.click(), 800);
+  setTimeout(function() { $btnConnect.click(); }, 800);
 }
