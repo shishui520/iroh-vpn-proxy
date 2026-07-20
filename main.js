@@ -93,7 +93,7 @@ function rewriteHtmlForProxy(html, basePath) {
     /(<(?:a|link|script|img|form|source|video|audio|iframe)\s[^>]*?)(href|src|action|poster)\s*=\s*["']([^"']+)["']/gi,
     (match, prefix, attr, url) => {
       // Skip absolute URLs (http://, https://, //, data:, blob:, javascript:)
-      if (/^(https?:|\\/\\/|data:|blob:|javascript:|#)/i.test(url)) {
+      if (/^(https?:|data:|blob:|javascript:|#|\/\/)/i.test(url)) {
         return match;
       }
       // Make relative URL absolute
@@ -107,7 +107,7 @@ function rewriteHtmlForProxy(html, basePath) {
   rewritten = rewritten.replace(
     /url\s*\(\s*["']?([^"')]+)["']?\s*\)/gi,
     (match, url) => {
-      if (/^(https?:|\\/\\/|data:|blob:)/i.test(url)) return match;
+      if (/^(https?:|data:|blob:|\/\/)/i.test(url)) return match;
       const absoluteUrl = new URL(url, "http://local.iroh" + basePath).pathname;
       return `url("${absoluteUrl}")`;
     }
