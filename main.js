@@ -221,7 +221,7 @@ function escapeHtml(text) {
 }
 
 // ---------- Connect / Disconnect ----------
-$btnConnect.onclick = async () => {
+async function doConnect() {
   const ticket = $ticket.value.trim();
   if (!ticket) {
     log("⚠️ 请输入 ticket", "error");
@@ -253,7 +253,9 @@ $btnConnect.onclick = async () => {
     document.querySelector("header").style.display = "none";
     document.getElementById("setup").style.display = "none";
     document.body.classList.add("fullscreen");
-    log("✅ 连接成功，可以开始浏览", "success");
+    log("✅ 连接成功，自动打开首页...", "success");
+    // Auto-navigate to home page
+    setTimeout(function() { navigate("/"); }, 300);
   } catch (err) {
     $status.textContent = "连接失败";
     $status.className = "status disconnected";
@@ -261,7 +263,9 @@ $btnConnect.onclick = async () => {
     connectedTicket = null;
     log(`❌ 连接失败: ${err}`, "error");
   }
-};
+}
+
+$btnConnect.onclick = doConnect;
 
 $btnDisconnect.onclick = () => {
   client = null;
@@ -306,15 +310,11 @@ var savedTicket = localStorage.getItem("iroh-proxy-ticket");
 if (ticketFromHash) {
   $ticket.value = ticketFromHash;
   localStorage.setItem("iroh-proxy-ticket", ticketFromHash);
-  log("🔗 从链接中获取 ticket，自动连接中...", "success");
+  // Auto-connect immediately when ticket is in URL
+  setTimeout(doConnect, 300);
 } else if (savedTicket) {
   $ticket.value = savedTicket;
-  log("💾 从本地存储加载 ticket", "");
+  log("💾 从本地存储加载 ticket，点击连接", "");
 } else {
   log("📄 页面已加载，请粘贴 dumbpipe ticket 并点击连接");
-}
-
-// Auto-connect when ticket came from URL hash
-if (ticketFromHash) {
-  setTimeout(function() { $btnConnect.click(); }, 800);
 }
