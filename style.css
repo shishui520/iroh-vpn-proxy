@@ -98,3 +98,34 @@ button.secondary:hover { background: #777; }
 
 details { margin-top: 10px; font-size: 0.85em; color: #666; }
 details pre { background: #f5f5f5; padding: 10px; border-radius: 4px; }
+
+/* Fullscreen proxy mode */
+body.fullscreen {
+    max-width: none;
+    padding: 0;
+    background: #fff;
+    overflow: hidden;
+}
+body.fullscreen #browser {
+    border-radius: 0;
+    box-shadow: none;
+    padding: 8px;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+body.fullscreen #browser h2 { display: none; }
+body.fullscreen #log-section { display: none; }
+body.fullscreen #result {
+    flex: 1;
+    margin-top: 8px;
+    border: 1px solid #eee;
+}
+body.fullscreen #result iframe {
+    height: 100%;
+    min-height: 0;
+}
+body.fullscreen .url-bar {
+    flex-shrink: 0;
+}

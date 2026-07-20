@@ -249,6 +249,10 @@ $btnConnect.onclick = async () => {
     $status.textContent = "已连接";
     $status.className = "status connected";
     $browser.style.display = "block";
+    // Enter fullscreen mode: hide header and setup
+    document.querySelector("header").style.display = "none";
+    document.getElementById("setup").style.display = "none";
+    document.body.classList.add("fullscreen");
     log("✅ 连接成功，可以开始浏览", "success");
   } catch (err) {
     $status.textContent = "连接失败";
@@ -267,6 +271,10 @@ $btnDisconnect.onclick = () => {
   $browser.style.display = "none";
   $btnConnect.disabled = false;
   $result.innerHTML = "";
+  // Restore UI chrome
+  document.querySelector("header").style.display = "";
+  document.getElementById("setup").style.display = "";
+  document.body.classList.remove("fullscreen");
   log("🔌 已断开连接");
 };
 
