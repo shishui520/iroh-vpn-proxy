@@ -111,37 +111,28 @@ body.fullscreen {
 body.fullscreen #browser {
     border-radius: 0;
     box-shadow: none;
-    padding: 4px;
+    padding: 0;
     margin: 0;
     height: 100vh;
+    width: 100vw;
     display: flex;
     flex-direction: column;
 }
-body.fullscreen #browser h2 { display: none; }
-body.fullscreen #log-section { display: none; }
+body.fullscreen #browser h2,
+body.fullscreen #log-section,
+body.fullscreen #loading,
+body.fullscreen #btn-disconnect,
+body.fullscreen #btn-go { display: none; }
 body.fullscreen #result {
     flex: 1;
-    margin-top: 4px;
+    margin: 0;
     border: none;
     overflow: hidden;
-    min-height: 0;
 }
 body.fullscreen #result iframe {
     width: 100%;
     height: 100%;
-    min-height: 0;
     border: none;
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    display: block;
 }
-body.fullscreen #result {
-    position: relative;
-}
-body.fullscreen .url-bar {
-    flex-shrink: 0;
-    padding: 0 4px;
-}
-body.fullscreen .url-bar input {
-    font-size: 0.85em;
-    padding: 6px 8px;
-}
+body.fullscreen .url-bar { display: none; }
